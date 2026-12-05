@@ -1,33 +1,28 @@
 n = int(input())
 
-dictTree = [n, {}, []]
+# ================== tree 생성
+
+# dict를 사용한 tree
+dictTree = [n, {}, []] # 개수, child node(dict), 해당 패턴을 가지는 가장 앞에 나온 2개의 단어 (prefix제외)
 
 for _ in range(n):
     word = input() + "-"
 
     curTree = dictTree[1]
     for i, c in enumerate(word):
-        if c in curTree:
-            curTree[c][0] += 1
-            if len(curTree[c][2]) < 2:
+        if c in curTree: # 이미 tree에 node가 있는 경우
+            curTree[c][0] += 1 # 개수 + 1
+            if len(curTree[c][2]) < 2: # 아직 해당 패턴이 2번 안나온 경우
                 curTree[c][2] += [word[i+1:]]
 
             
         else: # 없는 경우
             curTree[c] = [1, {}, [word[i+1:]]]
 
-        curTree = curTree[c][1]
-# ================== 
-# print(dictTree)
+        curTree = curTree[c][1] # 다음 node로 이동
 
-# def printTree(key, t, level):
-#     print(f"[level{level}]", key, ":", t[0], t[1].keys(), t[2])
-#     for k in t[1]:
-#         printTree(k, t[1][k], level+1)
-        
-            
-# printTree("", dictTree, 0)
-# ================== 
+# ================== 최대 길이의 prefix를 가지는 위치 찾기
+
 maxLevel = 0
 maxPref = ""
 maxPoint = None
@@ -35,7 +30,7 @@ maxPoint = None
 def dfs(cur, pref, level):
     global maxLevel, maxPref, maxPoint
     
-    if cur[0] < 2:
+    if cur[0] < 2: # 2개 이상인 경우만
         return
         
     if level > maxLevel:
@@ -48,6 +43,5 @@ def dfs(cur, pref, level):
 
 dfs(dictTree, "", 0)
 
-# print("max :", maxLevel, maxPref, maxPoint)
-print(maxPref + maxPoint[2][0][:-1])
-print(maxPref + maxPoint[2][1][:-1])
+print(maxPref + maxPoint[2][0][:-1]) # 첫번째로 나온 값
+print(maxPref + maxPoint[2][1][:-1]) # 두번째로 나온 값
