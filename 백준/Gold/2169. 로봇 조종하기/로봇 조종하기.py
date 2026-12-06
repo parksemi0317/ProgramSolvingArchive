@@ -2,26 +2,24 @@
 VISITED = -999
 MIN = -(10 ** 9)
 
+# ============ 값 입력 받기 ============
 N, M = map(int, input().split())
 board = []
 for _ in range(N):
     board.append((list(map(int, input().split()))))
 
-# print("=== [DEBUG] inital ===")
-# for line in board:
-#     for i in line:
-#         print(i, end=" ")
-#     print()
-# print()
+# ============ DP로 각 위치로 이동하는 최댓값 찾기 ============
 
+# 0, 0에서 시작해 i가 0인 위치로 이동하는 경우
 for j in range(1, M):
     board[0][j] = board[0][j-1] + board[0][j]
 
+# 밑으로 내려가며 확인
 for i in range(1, N):
-    down = [MIN for _ in range(M)]
-    right = [MIN for _ in range(M)]
-    left = [MIN for _ in range(M)]
-    # print("\n[DEBUG] i :", i)
+    down = [MIN for _ in range(M)] # 위에서 내려오는 경우
+    right = [MIN for _ in range(M)] # 왼쪽에서 오른쪽으로 오는 경우
+    left = [MIN for _ in range(M)] # 오른쪽에서 왼쪽으로 오는 경우
+
     for j in range(M):
         left[j] = right[j] = down[j] = board[i][j] + board[i-1][j]
     
@@ -30,16 +28,8 @@ for i in range(1, N):
     for j in range(M-2, -1, -1):
         left[j] = max(left[j], left[j+1] + board[i][j])
     
-    # print(down)
-    # print(right)
-    # print(left)
     for j in range(M):
         board[i][j] = max(down[j], right[j], left[j])
-    # print("->", board[i])
 
-# print("\n=== [DEBUG] final ===")
-# for line in board:
-#     for i in line:
-#         print(i, end=" ")
-#     print()
+# 결과 출력
 print(board[N-1][M-1])
