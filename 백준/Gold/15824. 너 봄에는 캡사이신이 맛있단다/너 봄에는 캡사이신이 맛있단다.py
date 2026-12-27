@@ -1,8 +1,10 @@
+import sys
+input = sys.stdin.readline
 DIV = 1000000007
 ''' ========= 값 입력 받기 ========='''
-N = int(input())
+N = int(input().rstrip())
 
-arr = list(map(int, input().split()))
+arr = list(map(int, input().rstrip().split()))
 arr.sort() # 값 정렬
 
 ''' ========= 누적합 구하기 ========='''
